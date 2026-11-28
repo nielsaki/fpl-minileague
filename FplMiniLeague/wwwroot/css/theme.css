@@ -172,6 +172,44 @@ code {
     white-space: nowrap;
 }
 
+/* Countdown to the next deadline (Navigation/DeadlineCountdown.razor, counted down by js/live.js). */
+.section-actions .deadline {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 7px 14px;
+    border: 1px solid rgba(255, 223, 157, 0.55);
+    border-radius: 999px;
+    background: rgba(255, 223, 157, 0.14);
+    color: #fff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.deadline .deadline-label {
+    color: #ffdf9d;
+}
+
+.deadline .deadline-time {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.deadline[data-ticking] .deadline-fallback {
+    display: none;
+}
+
+/* The last hour. */
+.section-actions .deadline[data-soon] {
+    border-color: #fff;
+    background: var(--red);
+}
+
+.deadline[data-soon] .deadline-label {
+    color: #fff;
+}
+
 .section-tabs {
     display: flex;
     gap: 6px;
@@ -1151,6 +1189,285 @@ table.chips tbody tr:hover td.sticky {
     font-weight: 600;
 }
 
+/* ---------- Live (Pages/Live.razor, drawn by js/live.js) ---------- */
+
+.final-tag {
+    margin: 0 0 0 6px;
+    background: var(--green-soft);
+    color: #1f5f3f;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    vertical-align: 2px;
+    cursor: default;
+}
+
+table.live-board td.rank {
+    width: 4rem;
+}
+
+.move {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.move.up {
+    color: var(--green);
+}
+
+.move.down {
+    color: var(--red);
+}
+
+/* The manager's name opens their team underneath. */
+table.live-board .expand {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* After a no-break space, so it never wraps onto a line of its own. */
+table.live-board .expand::after {
+    content: "\a0\a0▸";
+    color: var(--muted);
+    font-size: 0.8em;
+}
+
+table.live-board .expand[aria-expanded="true"]::after {
+    content: "\a0\a0▾";
+}
+
+table.live-board .expand:hover {
+    color: var(--accent);
+}
+
+table.live-board .expand:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+table.live-board .name .chip-tag {
+    margin-left: 2px;
+    vertical-align: 1px;
+}
+
+table.live-board td.captain {
+    font-weight: 700;
+}
+
+table.live-board td.captain .muted {
+    font-weight: 600;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    vertical-align: 1px;
+    animation: live-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+    50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .live-dot { animation: none; }
+}
+
+table.live-board tr.open td {
+    border-bottom-color: transparent;
+}
+
+table.live-board tr.picks-row td {
+    padding: 0 10px 14px;
+    white-space: normal;
+}
+
+table.live-board tr.picks-row:hover td {
+    background: none;
+}
+
+/* A manager's fifteen: starting eleven, then the bench. */
+.picks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.picks-label {
+    margin: 10px 0 6px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.pick {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 10px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--pick-state, var(--border-strong));
+    border-radius: var(--radius-sm);
+    background: var(--soft);
+    font-size: 0.86rem;
+}
+
+.pick.s-playing { --pick-state: var(--red); }
+.pick.s-upcoming { --pick-state: var(--accent); }
+
+.pick-name {
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pick-meta {
+    grid-column: 1;
+    color: var(--muted);
+    font-size: 0.74rem;
+}
+
+.pick-pts {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    font-size: 1.05rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.pick-bonus {
+    display: block;
+    color: var(--accent-warm);
+    font-size: 0.68rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.pick-role {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--accent-dark);
+    color: #fff;
+    font-size: 0.64rem;
+    font-weight: 800;
+    text-decoration: none;
+    vertical-align: 1px;
+    cursor: help;
+}
+
+.pick-flag {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--red-soft);
+    color: var(--red);
+    font-size: 0.64rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    vertical-align: 1px;
+    cursor: help;
+}
+
+.pick-flag.in {
+    background: var(--green-soft);
+    color: var(--green);
+}
+
+/* Not counting: on the bench, or replaced from it. */
+.pick.benched {
+    background: #fff;
+}
+
+.pick.benched .pick-name,
+.pick.benched .pick-pts {
+    color: var(--muted);
+}
+
+table.live-board .phone-only {
+    display: none;
+}
+
+/* The gameweek's matches. */
+.fixtures {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fixture {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--soft);
+    font-size: 0.9rem;
+}
+
+.fx-team {
+    font-weight: 800;
+    cursor: default;
+}
+
+.fx-team:first-child {
+    text-align: right;
+}
+
+.fx-score {
+    min-width: 3.2em;
+    font-weight: 800;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.fixture.s-upcoming .fx-score {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.fx-status {
+    min-width: 4.6em;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: right;
+}
+
+.fixture.s-playing {
+    border-color: #f5c2c7;
+    background: var(--red-soft);
+}
+
+.fixture.s-playing .fx-status {
+    color: var(--red);
+}
+
 /* ---------- Blazor reconnect / error bar ---------- */
 
 #blazor-error-ui {
@@ -1199,5 +1516,28 @@ table.chips tbody tr:hover td.sticky {
     table.plain th {
         padding-left: 6px;
         padding-right: 6px;
+    }
+
+    /* Live: the captain and players left move into the manager's line, so the total stays in view. */
+    table.live-board .captain,
+    table.live-board .to-play {
+        display: none;
+    }
+
+    table.live-board .phone-only {
+        display: block;
+    }
+
+    table.live-board th small,
+    table.live-board .wide-only {
+        display: none;
+    }
+
+    table.live-board td.rank {
+        width: 2.8rem;
+    }
+
+    table.live-board td.name {
+        white-space: normal;
     }
 }

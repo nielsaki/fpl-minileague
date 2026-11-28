@@ -5,7 +5,7 @@ namespace FplMiniLeague.Services;
 
 /// <summary>
 /// Builds the read-only copy of the site that is published online (<c>dotnet run -- --export &lt;folder&gt;</c>):
-/// renders each public page (season, every gameweek, graphs, chips) to an index.html from the FPL data
+/// renders each public page (season, live, every gameweek, graphs, chips) to an index.html from the FPL data
 /// saved in data/fpl/, and copies the stylesheet and script beside them. It makes no FPL requests
 /// itself (that's <c>--fetch</c>), and stops with an error if a team in teams.txt has no saved data,
 /// so the copy already online isn't replaced by an incomplete league.
@@ -59,7 +59,7 @@ public static class StaticExporter
             using var http = new HttpClient { BaseAddress = new Uri(address.TrimEnd('/') + "/") };
 
             var gameweeks = LeagueStatistics.Gameweeks(snapshot.Managers);
-            string[] routes = ["", "graphs", "chips", "gw", .. gameweeks.Select(gw => $"gw/{gw}")];
+            string[] routes = ["", "live", "graphs", "chips", "gw", .. gameweeks.Select(gw => $"gw/{gw}")];
             foreach (var route in routes)
             {
                 var html = await http.GetStringAsync(route);

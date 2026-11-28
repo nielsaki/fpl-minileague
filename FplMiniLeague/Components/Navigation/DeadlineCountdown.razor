@@ -1,0 +1,28 @@
+@using System.Globalization
+@inject ManagerStore Store
+@inject SiteMode Site
+@inject TimeProvider Clock
+
+@* The countdown to the next deadline, in the banner on every page. The coming deadlines go into
+   data-deadlines and live.js counts down to the first one still ahead, so a page published hours ago
+   still shows the right gameweek. Until the script runs, the deadline itself is shown. The script only
+   writes into the empty [data-countdown-text], so Blazor's redraws locally don't clash with it. *@
+@if (_deadlines.Count > 0)
+{
+    var next = _deadlines[0];
+    <div class="deadline" data-countdown data-deadlines="@DataDeadlines">
+        <span class="deadline-fallback"><span class="deadline-label">GW @next.Id deadline</span> <span class="deadline-time">@Site.FormatDay(next.Deadline)</span></span>
+        <span data-countdown-text></span>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<GameEvent> _deadlines = [];
+
+    protected override void OnParametersSet() =>
+        _deadlines = Store.Current.Game?.DeadlinesAfter(Clock.GetUtcNow()) ?? [];
+
+    /// <summary>"13@2026-12-01T18:30:00Z,14@…", read by live.js.</summary>
+    private string DataDeadlines => string.Join(",", _deadlines.Select(e =>
+        $"{e.Id}@{e.Deadline.UtcDateTime.ToString("s", CultureInfo.InvariantCulture)}Z"));
+}

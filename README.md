@@ -2,7 +2,8 @@
 
 A dashboard for a Fantasy Premier League mini-league. The league is a list of FPL team IDs in
 [`teams.txt`](teams.txt); names, points, history, chips and transfers are fetched from the FPL API
-automatically. Blazor on .NET 8, styled like the fss-platform apps (Úrslit), published on GitHub Pages.
+automatically. Blazor on .NET 8, styled like the fss-platform apps (Úrslit), published on GitHub Pages,
+with a live view of the gameweek being played and a countdown to the next deadline.
 
 ## Adding or removing a team
 
@@ -41,6 +42,9 @@ No login, key or secret is involved: the FPL endpoints used are public.
   next run tries again.
 - **Scheduled runs pause** in a repository with no commits for 60 days (GitHub sends an email), e.g. over
   the summer. Turn the workflow back on from the Actions tab, or push any commit.
+- **"Every 30 minutes" is a wish, not a promise:** GitHub runs scheduled workflows when it has room, and
+  for this repository that has often meant every 5–10 hours. The Season, Gameweek, Graphs and Chips tabs
+  are as fresh as the last run; the **Live** tab doesn't wait for runs (below).
 
 Each fetch asks for `bootstrap-static/` once, then `entry/<id>/` and `entry/<id>/history/` per team.
 Only the fields the dashboard uses are saved, and files are only rewritten when their content changes.
@@ -58,7 +62,45 @@ and how the last fetch went. Saving `teams.txt` fetches a new team straight away
 - Fetch only: `dotnet run --no-launch-profile -- --fetch`
 - Build the published copy yourself: `dotnet run --no-launch-profile -- --export ../site` (set
   `BasePath` to `/<repo-name>/` to match GitHub Pages). It makes no FPL requests; run `--fetch` first.
-- Tests: `dotnet test` from the repository root.
+- Tests: `dotnet test` from the repository root, and for the JavaScript (the Live tab's calculations and
+  the Cloudflare Worker) `node --test FplMiniLeague.Tests/Js/live.test.js worker/index.test.js`.
+
+Locally the Live tab reads FPL through the app itself (`/fpl-api/…`), so it works without the Cloudflare
+Worker.
+
+## Live scores (Cloudflare Worker)
+
+The FPL API can't be read by a browser on another site (it sends no CORS headers), and GitHub's scheduled
+runs are far too slow for live scores. So the published Live tab reads FPL through a small proxy,
+[`worker/`](worker/), running on Cloudflare's free plan. It passes on only the four public, read-only
+endpoints the Live tab uses (gameweeks and players, fixtures, live points, a team's picks), lets only
+this site's pages read its answers, reuses each answer for 30 seconds to 5 minutes so many visitors
+cost FPL about one request each, and trims the 1.8 MB player list to about 45 kB.
+
+Until it's set up, the published Live tab says live scores aren't switched on and points to the
+Gameweek tab. To set it up once:
+
+1. Make a free account at [cloudflare.com](https://dash.cloudflare.com/sign-up) if you don't have one.
+2. Deploy the worker (it asks you to log in to Cloudflare in the browser the first time):
+
+   ```sh
+   cd worker
+   npx wrangler deploy
+   ```
+
+   It prints the worker's address, e.g. `https://fpl-minileague-live.<your-name>.workers.dev`.
+3. Check it answers: open `<that address>/bootstrap-static/` in a browser; it should show JSON.
+4. Give the address to the site: on GitHub, Settings → Secrets and variables → Actions → Variables →
+   New repository variable `FPL_PROXY_URL` (or `gh variable set FPL_PROXY_URL --body <address>`).
+5. Publish: Actions → "Publish site" → "Run workflow" (or push any commit).
+
+- Which sites may read the answers is `ALLOWED_ORIGINS` in [`worker/wrangler.toml`](worker/wrangler.toml):
+  the GitHub Pages address (origin only, no `/repo-name/`) and the local app. If the site moves, change it
+  and deploy again.
+- Cloudflare's free plan allows 100,000 requests a day; an open Live tab makes about two a minute while a
+  match is on.
+- If FPL ever refuses Cloudflare's servers, the Live tab says what FPL answered (e.g. "FPL answered 403")
+  and the rest of the site is unaffected.
 
 ## What is stored
 
@@ -69,6 +111,28 @@ and how the last fetch went. Saving `teams.txt` fetches a new team straight away
 - `FplMiniLeague/data/fpl/status.json`: when the data last changed and when FPL next needs asking.
 
 ## What it shows
+
+**Deadline countdown:** in the banner on every page, counting down to the next deadline in your own
+time zone (red in the last hour). It runs in the browser, so it's exact even when the page was published
+hours ago.
+
+**Live:** the gameweek being played, straight from FPL, refreshed about every minute while a match is on
+(every 5–15 minutes between matches, and not at all while the browser tab is hidden). The mini-league
+table by live total, with places gained or lost since the deadline, each manager's gameweek points,
+captain, chip, hit and players still to play; tap a manager to see their fifteen with each player's
+points and match state. Underneath, the gameweek's matches with live scores and kick-off times. Points
+are worked out the way FPL will at the end of the gameweek:
+
+- every player's live points × the multiplier FPL gives him (captain ×2, Triple Captain ×3, the bench
+  with Bench Boost);
+- while a match is on, the bonus players are on course for from FPL's BPS table (3-2-1, ties as FPL
+  shares them; left out in the first minutes, while most players have the same BPS). FPL adds the real
+  bonus soon after full time, and from then on its own figure is used;
+- a starter who didn't play is replaced from the bench as soon as his club's matches are over, as FPL's
+  auto-subs will (bench order, keeper for keeper, formation kept: a keeper, 3 defenders, a forward), and
+  the vice-captain takes the armband from a captain who didn't play. FPL itself makes these at the end
+  of the gameweek, so until then a score here can be ahead of FPL's own;
+- transfer hits come off the total, not the gameweek points, as on FPL.
 
 **Season / Gameweek:** the leaderboard, now or as it stood after any earlier gameweek.
 

@@ -1,0 +1,10 @@
+# The Cloudflare Worker the published site's Live tab reads FPL through (see index.js and "Live
+# scores" in the README). Deploy from this folder with: npx wrangler deploy
+name = "fpl-minileague-live"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# The sites whose pages may read the answers, comma-separated ("*" for any site). The GitHub Pages
+# address is the origin only, without the /repo-name/ path.
+ALLOWED_ORIGINS = "https://nielsaki.github.io,http://localhost:5010"

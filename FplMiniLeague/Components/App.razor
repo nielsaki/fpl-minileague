@@ -23,7 +23,7 @@
 
 <body>
     @* The published copy is plain HTML: no live connection, just a small script for the gameweek
-       picker and the graph highlight. *@
+       picker and the graph highlight. live.js (the deadline countdown and the Live tab) runs in both. *@
     @if (Site.IsStatic)
     {
         <Routes />
@@ -34,6 +34,7 @@
         <Routes @rendermode="InteractiveServer" />
         <script src="_framework/blazor.web.js"></script>
     }
+    <script src="@Versions.Url("js/live.js")"></script>
 </body>
 
 </html>

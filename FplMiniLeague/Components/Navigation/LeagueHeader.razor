@@ -3,11 +3,13 @@
 @inject ManagerStore Store
 @inject SiteMode Site
 
-@* The banner and tabs shared by every page. Locally it has the "Update from FPL" button and the
-   Managers tab; the published copy has neither, and says when its data last changed instead. *@
+@* The banner and tabs shared by every page, with the countdown to the next deadline. Locally it has
+   the "Update from FPL" button and the Managers tab; the published copy has neither, and says when its
+   data last changed instead. *@
 <SectionHeader Eyebrow="Fantasy Premier League" Title="Mini-league" Description="@Description"
                Tabs="@Tabs" Active="@Active">
     <Actions>
+        <DeadlineCountdown />
         @if (Site.IsStatic)
         {
             @if (Store.Current.Status?.UpdatedAt is { } updated)
@@ -25,7 +27,7 @@
 </SectionHeader>
 
 @code {
-    /// <summary>Key of the current tab: season, gw, graphs, chips or managers.</summary>
+    /// <summary>Key of the current tab: season, live, gw, graphs, chips or managers.</summary>
     [Parameter, EditorRequired] public string Active { get; set; } = "";
 
     [Parameter] public string? Description { get; set; }
@@ -36,6 +38,7 @@
     private IReadOnlyList<SectionTab> Tabs =>
     [
         new("season", "Season", ""),
+        new("live", "Live", "live"),
         new("gw", "Gameweek", GameweekHref),
         new("graphs", "Graphs", "graphs"),
         new("chips", "Chips", "chips"),

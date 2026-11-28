@@ -11,6 +11,9 @@
 # If FPL can't be reached, the saved data is kept and published as it is. If a team in teams.txt can't
 # be found (or a line isn't an ID), the run fails with the reason on its summary page and the site
 # already online stays as it was.
+#
+# The Live tab doesn't depend on these runs: visitors' browsers read FPL through the Cloudflare Worker
+# in worker/, whose address is the repository variable FPL_PROXY_URL (see "Live scores" in the README).
 
 name: Publish site
 
@@ -70,6 +73,11 @@ jobs:
         if: github.event_name != 'schedule'
         run: dotnet test FplMiniLeague.sln --configuration Release
 
+      # The Live tab's calculations and the Cloudflare Worker are JavaScript (node is on the runner).
+      - name: Test scripts
+        if: github.event_name != 'schedule'
+        run: node --test FplMiniLeague.Tests/Js/live.test.js worker/index.test.js
+
       - name: Fetch from FPL
         if: steps.due.outputs.due == 'true'
         working-directory: FplMiniLeague
@@ -119,6 +127,7 @@ jobs:
         env:
           BasePath: /${{ github.event.repository.name }}/
           TimeZone: Atlantic/Faroe
+          LiveApiUrl: ${{ vars.FPL_PROXY_URL }}
         run: dotnet run --configuration Release --no-launch-profile -- --export "$GITHUB_WORKSPACE/site"
 
       - uses: actions/configure-pages@v5

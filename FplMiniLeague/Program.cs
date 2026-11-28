@@ -74,6 +74,9 @@ var components = app.MapRazorComponents<App>();
 if (!site.IsStatic)
 {
     components.AddInteractiveServerRenderMode();
+
+    // The Live tab's way to FPL locally (the published copy uses the Cloudflare Worker in worker/).
+    app.MapLiveProxy();
 }
 
 if (exportTo is not null)

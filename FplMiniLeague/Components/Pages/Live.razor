@@ -1,0 +1,89 @@
+@page "/live"
+@using System.Text.Json
+@implements IDisposable
+@inject ManagerStore Store
+@inject SiteMode Site
+
+@* The gameweek being played, live. The browser reads FPL itself through the proxy in data-api and
+   live.js draws the table and the matches into [data-live-body], which Blazor leaves empty (so its own
+   redraws locally never clash with the script). The league's managers come from teams.txt and the
+   saved data, in data-managers. *@
+
+<PageTitle>Live · Mini-league</PageTitle>
+
+<LeagueHeader Active="live" Description="@Description" GameweekHref="@GameweekHref" />
+
+@if (_snapshot.TeamIds.Count == 0)
+{
+    <section class="panel empty">
+        <h3>No managers yet</h3>
+        <p>
+            Add FPL team IDs to <code>teams.txt</code>, one per line. Names, points and history are
+            fetched from FPL and kept up to date.
+        </p>
+    </section>
+}
+else if (Site.LiveApiUrl is null)
+{
+    <section class="panel empty">
+        <h3>Live scores aren't switched on yet</h3>
+        <p>
+            Browsers can't read FPL directly, so live scores need a small proxy. Whoever runs this site
+            can set it up in a few minutes: see "Live scores" in the README. Until then, the
+            <a href="@GameweekHref">Gameweek</a> tab has the scores from the last update.
+        </p>
+    </section>
+}
+else
+{
+    <div class="live" data-live data-api="@Site.LiveApiUrl" data-managers="@ManagersJson">
+        <p class="notice" data-live-loading>Loading live scores from FPL…</p>
+        <noscript><p class="notice notice-warn">Live scores are read by your browser, so they need JavaScript.</p></noscript>
+        <div data-live-body></div>
+    </div>
+
+    <p class="footnote">
+        Live from FPL: about every minute while a match is on, less often between matches. Points are
+        worked out the way FPL will at the end of the gameweek: while a match is on, bonus comes from
+        FPL's BPS table until FPL adds the real bonus soon after full time; a starter who didn't play is
+        replaced from the bench (and the vice-captain takes the armband) as soon as his matches are over,
+        so a score can be ahead of FPL's own until it makes the subs. Transfer hits are taken off the
+        total, not the gameweek points, as on FPL.
+    </p>
+}
+
+@code {
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+
+    private ManagerStore.Snapshot _snapshot = ManagerStore.Snapshot.Empty;
+
+    private string Description =>
+        "The gameweek being played, live from FPL" +
+        (_snapshot.TeamIds.Count == 1 ? " · 1 manager" : $" · {_snapshot.TeamIds.Count} managers");
+
+    private string GameweekHref =>
+        LeagueStatistics.Gameweeks(_snapshot.Managers) is { Count: > 0 } gameweeks ? $"gw/{gameweeks[^1]}" : "gw";
+
+    /// <summary>Every team in teams.txt, in its order, with its saved names (the picks FPL sends don't
+    /// have them).</summary>
+    private string ManagersJson => JsonSerializer.Serialize(
+        _snapshot.TeamIds.Select(id => _snapshot.Managers.FirstOrDefault(m => m.EntryId == id) is { } m
+            ? new { id, name = m.Name, team = m.TeamName }
+            : new { id, name = $"Team {id}", team = "" }),
+        Json);
+
+    protected override void OnInitialized()
+    {
+        _snapshot = Store.Current;
+        Store.Changed += OnStoreChanged;
+    }
+
+    // teams.txt was edited or new data was fetched: the script reads data-managers on its next refresh.
+    private void OnStoreChanged() => _ = InvokeAsync(() =>
+    {
+        _snapshot = Store.Current;
+        StateHasChanged();
+    });
+
+    public void Dispose() => Store.Changed -= OnStoreChanged;
+}

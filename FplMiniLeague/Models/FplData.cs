@@ -33,6 +33,10 @@ public sealed record GameInfo
         Events.Where(e => e.Finished).ToDictionary(e => e.Id, e => e.Average);
 
     public bool IsFinished(int gameweek) => Events.Any(e => e.Id == gameweek && e.Finished);
+
+    /// <summary>The gameweeks whose deadline is after <paramref name="time"/>, soonest first.</summary>
+    public IReadOnlyList<GameEvent> DeadlinesAfter(DateTimeOffset time) =>
+        Events.Where(e => e.Deadline > time).OrderBy(e => e.Deadline).ToList();
 }
 
 /// <param name="Average">FPL's <c>average_entry_score</c>; provisional until <paramref name="Finished"/>.</param>
