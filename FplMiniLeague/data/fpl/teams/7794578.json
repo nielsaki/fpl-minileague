@@ -4,8 +4,8 @@
   "teamName": "Pedronia",
   "startedEvent": 1,
   "currentEvent": 12,
-  "summaryOverallPoints": 653,
-  "summaryEventPoints": 34,
+  "summaryOverallPoints": 658,
+  "summaryEventPoints": 39,
   "history": [
     {
       "event": 1,
@@ -97,9 +97,9 @@
     },
     {
       "event": 12,
-      "points": 15,
-      "totalPoints": 634,
-      "pointsOnBench": 1,
+      "points": 39,
+      "totalPoints": 658,
+      "pointsOnBench": 2,
       "transfers": 0,
       "transfersCost": 0
     }

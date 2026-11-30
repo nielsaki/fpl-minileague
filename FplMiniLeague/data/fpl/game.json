@@ -104,9 +104,9 @@
     {
       "id": 12,
       "deadline": "2026-11-27T18:30:00+00:00",
-      "finished": false,
-      "dataChecked": false,
-      "average": 11,
+      "finished": true,
+      "dataChecked": true,
+      "average": 46,
       "isCurrent": true,
       "isNext": false
     },
