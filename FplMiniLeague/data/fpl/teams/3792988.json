@@ -3,9 +3,9 @@
   "playerName": "Rói Nielsen",
   "teamName": "Stolurin",
   "startedEvent": 1,
-  "currentEvent": 12,
+  "currentEvent": 13,
   "summaryOverallPoints": 759,
-  "summaryEventPoints": 50,
+  "summaryEventPoints": 0,
   "history": [
     {
       "event": 1,
@@ -101,6 +101,14 @@
       "totalPoints": 759,
       "pointsOnBench": 11,
       "transfers": 4,
+      "transfersCost": 0
+    },
+    {
+      "event": 13,
+      "points": 0,
+      "totalPoints": 759,
+      "pointsOnBench": 0,
+      "transfers": 0,
       "transfersCost": 0
     }
   ],

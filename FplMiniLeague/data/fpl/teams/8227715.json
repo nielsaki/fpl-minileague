@@ -3,9 +3,9 @@
   "playerName": "Sølvi Smith",
   "teamName": "Sølvi burger king",
   "startedEvent": 1,
-  "currentEvent": 12,
+  "currentEvent": 13,
   "summaryOverallPoints": 623,
-  "summaryEventPoints": 55,
+  "summaryEventPoints": 0,
   "history": [
     {
       "event": 1,
@@ -100,6 +100,14 @@
       "points": 55,
       "totalPoints": 623,
       "pointsOnBench": 17,
+      "transfers": 0,
+      "transfersCost": 0
+    },
+    {
+      "event": 13,
+      "points": 0,
+      "totalPoints": 623,
+      "pointsOnBench": 0,
       "transfers": 0,
       "transfersCost": 0
     }
