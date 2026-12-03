@@ -4,8 +4,8 @@
   "teamName": "Leon Destroy",
   "startedEvent": 1,
   "currentEvent": 13,
-  "summaryOverallPoints": 638,
-  "summaryEventPoints": 0,
+  "summaryOverallPoints": 677,
+  "summaryEventPoints": 39,
   "history": [
     {
       "event": 1,
@@ -105,9 +105,9 @@
     },
     {
       "event": 13,
-      "points": 0,
-      "totalPoints": 638,
-      "pointsOnBench": 0,
+      "points": 40,
+      "totalPoints": 678,
+      "pointsOnBench": 12,
       "transfers": 0,
       "transfersCost": 0
     }

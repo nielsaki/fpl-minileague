@@ -4,8 +4,8 @@
   "teamName": "Grumbilator",
   "startedEvent": 1,
   "currentEvent": 13,
-  "summaryOverallPoints": 676,
-  "summaryEventPoints": 0,
+  "summaryOverallPoints": 706,
+  "summaryEventPoints": 30,
   "history": [
     {
       "event": 1,
@@ -105,9 +105,9 @@
     },
     {
       "event": 13,
-      "points": 0,
-      "totalPoints": 676,
-      "pointsOnBench": 3,
+      "points": 31,
+      "totalPoints": 707,
+      "pointsOnBench": 6,
       "transfers": 0,
       "transfersCost": 0
     }
