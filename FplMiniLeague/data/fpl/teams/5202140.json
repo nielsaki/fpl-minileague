@@ -4,8 +4,8 @@
   "teamName": "Pogba XI",
   "startedEvent": 1,
   "currentEvent": 13,
-  "summaryOverallPoints": 764,
-  "summaryEventPoints": 28,
+  "summaryOverallPoints": 767,
+  "summaryEventPoints": 31,
   "history": [
     {
       "event": 1,
@@ -105,8 +105,8 @@
     },
     {
       "event": 13,
-      "points": 28,
-      "totalPoints": 764,
+      "points": 31,
+      "totalPoints": 767,
       "pointsOnBench": 10,
       "transfers": 0,
       "transfersCost": 0

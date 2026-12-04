@@ -4,8 +4,8 @@
   "teamName": "Son of Jakup",
   "startedEvent": 1,
   "currentEvent": 13,
-  "summaryOverallPoints": 726,
-  "summaryEventPoints": 42,
+  "summaryOverallPoints": 729,
+  "summaryEventPoints": 45,
   "history": [
     {
       "event": 1,
@@ -105,8 +105,8 @@
     },
     {
       "event": 13,
-      "points": 43,
-      "totalPoints": 727,
+      "points": 45,
+      "totalPoints": 729,
       "pointsOnBench": 6,
       "transfers": 0,
       "transfersCost": 0
