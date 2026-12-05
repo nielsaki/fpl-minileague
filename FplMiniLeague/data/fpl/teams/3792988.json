@@ -3,9 +3,9 @@
   "playerName": "Rói Nielsen",
   "teamName": "Stolurin",
   "startedEvent": 1,
-  "currentEvent": 13,
+  "currentEvent": 14,
   "summaryOverallPoints": 815,
-  "summaryEventPoints": 56,
+  "summaryEventPoints": 0,
   "history": [
     {
       "event": 1,
@@ -110,6 +110,14 @@
       "pointsOnBench": 14,
       "transfers": 0,
       "transfersCost": 0
+    },
+    {
+      "event": 14,
+      "points": 0,
+      "totalPoints": 815,
+      "pointsOnBench": 0,
+      "transfers": 0,
+      "transfersCost": 0
     }
   ],
   "chips": [
@@ -120,6 +128,10 @@
     {
       "name": "wildcard",
       "event": 6
+    },
+    {
+      "name": "3xc",
+      "event": 14
     }
   ]
 }

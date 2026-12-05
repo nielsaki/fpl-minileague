@@ -116,7 +116,7 @@
       "finished": true,
       "dataChecked": true,
       "average": 43,
-      "isCurrent": true,
+      "isCurrent": false,
       "isNext": false
     },
     {
@@ -125,8 +125,8 @@
       "finished": false,
       "dataChecked": false,
       "average": 0,
-      "isCurrent": false,
-      "isNext": true
+      "isCurrent": true,
+      "isNext": false
     },
     {
       "id": 15,
@@ -135,7 +135,7 @@
       "dataChecked": false,
       "average": 0,
       "isCurrent": false,
-      "isNext": false
+      "isNext": true
     },
     {
       "id": 16,

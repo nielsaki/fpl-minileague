@@ -3,9 +3,9 @@
   "playerName": "Óðin Jákupsson",
   "teamName": "Son of Jakup",
   "startedEvent": 1,
-  "currentEvent": 13,
+  "currentEvent": 14,
   "summaryOverallPoints": 729,
-  "summaryEventPoints": 45,
+  "summaryEventPoints": 0,
   "history": [
     {
       "event": 1,
@@ -110,6 +110,14 @@
       "pointsOnBench": 6,
       "transfers": 0,
       "transfersCost": 0
+    },
+    {
+      "event": 14,
+      "points": 0,
+      "totalPoints": 729,
+      "pointsOnBench": 0,
+      "transfers": 2,
+      "transfersCost": 0
     }
   ],
   "chips": [
@@ -120,6 +128,10 @@
     {
       "name": "wildcard",
       "event": 6
+    },
+    {
+      "name": "bboost",
+      "event": 14
     }
   ]
 }
