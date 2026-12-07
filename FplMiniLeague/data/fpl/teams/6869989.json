@@ -4,8 +4,8 @@
   "teamName": "wild wolves nasaasaq",
   "startedEvent": 1,
   "currentEvent": 14,
-  "summaryOverallPoints": 766,
-  "summaryEventPoints": 43,
+  "summaryOverallPoints": 774,
+  "summaryEventPoints": 51,
   "history": [
     {
       "event": 1,
@@ -113,9 +113,9 @@
     },
     {
       "event": 14,
-      "points": 43,
+      "points": 51,
       "totalPoints": 766,
-      "pointsOnBench": 14,
+      "pointsOnBench": 6,
       "transfers": 1,
       "transfersCost": 0
     }
