@@ -125,7 +125,7 @@
       "finished": true,
       "dataChecked": true,
       "average": 48,
-      "isCurrent": true,
+      "isCurrent": false,
       "isNext": false
     },
     {
@@ -133,9 +133,9 @@
       "deadline": "2026-12-12T13:30:00+00:00",
       "finished": false,
       "dataChecked": false,
-      "average": 0,
-      "isCurrent": false,
-      "isNext": true
+      "average": 23,
+      "isCurrent": true,
+      "isNext": false
     },
     {
       "id": 16,
@@ -144,7 +144,7 @@
       "dataChecked": false,
       "average": 0,
       "isCurrent": false,
-      "isNext": false
+      "isNext": true
     },
     {
       "id": 17,

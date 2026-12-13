@@ -3,9 +3,9 @@
   "playerName": "mikkjal jacobsen",
   "teamName": "MikPik",
   "startedEvent": 1,
-  "currentEvent": 14,
-  "summaryOverallPoints": 773,
-  "summaryEventPoints": 48,
+  "currentEvent": 15,
+  "summaryOverallPoints": 775,
+  "summaryEventPoints": 2,
   "history": [
     {
       "event": 1,
@@ -117,6 +117,14 @@
       "totalPoints": 773,
       "pointsOnBench": 26,
       "transfers": 0,
+      "transfersCost": 0
+    },
+    {
+      "event": 15,
+      "points": 2,
+      "totalPoints": 775,
+      "pointsOnBench": 10,
+      "transfers": 2,
       "transfersCost": 0
     }
   ],

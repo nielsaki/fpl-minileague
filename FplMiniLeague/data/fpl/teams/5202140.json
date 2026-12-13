@@ -3,9 +3,9 @@
   "playerName": "Pauli Pogba",
   "teamName": "Pogba XI",
   "startedEvent": 1,
-  "currentEvent": 14,
-  "summaryOverallPoints": 810,
-  "summaryEventPoints": 43,
+  "currentEvent": 15,
+  "summaryOverallPoints": 827,
+  "summaryEventPoints": 17,
   "history": [
     {
       "event": 1,
@@ -118,6 +118,14 @@
       "pointsOnBench": 10,
       "transfers": 1,
       "transfersCost": 0
+    },
+    {
+      "event": 15,
+      "points": 17,
+      "totalPoints": 827,
+      "pointsOnBench": 8,
+      "transfers": 0,
+      "transfersCost": 0
     }
   ],
   "chips": [
@@ -128,6 +136,10 @@
     {
       "name": "bboost",
       "event": 10
+    },
+    {
+      "name": "freehit",
+      "event": 15
     }
   ]
 }
