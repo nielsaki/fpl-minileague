@@ -4,8 +4,8 @@
   "teamName": "Sølvi burger king",
   "startedEvent": 1,
   "currentEvent": 15,
-  "summaryOverallPoints": 775,
-  "summaryEventPoints": 52,
+  "summaryOverallPoints": 779,
+  "summaryEventPoints": 56,
   "history": [
     {
       "event": 1,
@@ -121,9 +121,9 @@
     },
     {
       "event": 15,
-      "points": 22,
-      "totalPoints": 745,
-      "pointsOnBench": 11,
+      "points": 56,
+      "totalPoints": 779,
+      "pointsOnBench": 24,
       "transfers": 1,
       "transfersCost": 0
     }

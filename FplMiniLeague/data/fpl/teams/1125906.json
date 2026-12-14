@@ -4,8 +4,8 @@
   "teamName": "Tær 11 Pylsurnar",
   "startedEvent": 1,
   "currentEvent": 15,
-  "summaryOverallPoints": 817,
-  "summaryEventPoints": 57,
+  "summaryOverallPoints": 831,
+  "summaryEventPoints": 71,
   "history": [
     {
       "event": 1,
@@ -121,9 +121,9 @@
     },
     {
       "event": 15,
-      "points": 13,
-      "totalPoints": 773,
-      "pointsOnBench": 28,
+      "points": 71,
+      "totalPoints": 831,
+      "pointsOnBench": 36,
       "transfers": 0,
       "transfersCost": 0
     }
