@@ -4,8 +4,8 @@
   "teamName": "MikPik",
   "startedEvent": 1,
   "currentEvent": 15,
-  "summaryOverallPoints": 826,
-  "summaryEventPoints": 53,
+  "summaryOverallPoints": 829,
+  "summaryEventPoints": 56,
   "history": [
     {
       "event": 1,
@@ -121,9 +121,9 @@
     },
     {
       "event": 15,
-      "points": 53,
-      "totalPoints": 826,
-      "pointsOnBench": 17,
+      "points": 56,
+      "totalPoints": 829,
+      "pointsOnBench": 14,
       "transfers": 2,
       "transfersCost": 0
     }
