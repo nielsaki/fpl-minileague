@@ -3,9 +3,9 @@
   "playerName": "Sølvi Smith",
   "teamName": "Sølvi burger king",
   "startedEvent": 1,
-  "currentEvent": 15,
-  "summaryOverallPoints": 788,
-  "summaryEventPoints": 65,
+  "currentEvent": 16,
+  "summaryOverallPoints": 806,
+  "summaryEventPoints": 18,
   "history": [
     {
       "event": 1,
@@ -126,6 +126,14 @@
       "pointsOnBench": 24,
       "transfers": 1,
       "transfersCost": 0
+    },
+    {
+      "event": 16,
+      "points": 0,
+      "totalPoints": 788,
+      "pointsOnBench": 0,
+      "transfers": 3,
+      "transfersCost": 0
     }
   ],
   "chips": [
@@ -140,6 +148,10 @@
     {
       "name": "wildcard",
       "event": 12
+    },
+    {
+      "name": "3xc",
+      "event": 16
     }
   ]
 }

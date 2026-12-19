@@ -3,9 +3,9 @@
   "playerName": "Niels Áki Mørk",
   "teamName": "Tær 11 Pylsurnar",
   "startedEvent": 1,
-  "currentEvent": 15,
-  "summaryOverallPoints": 849,
-  "summaryEventPoints": 89,
+  "currentEvent": 16,
+  "summaryOverallPoints": 859,
+  "summaryEventPoints": 10,
   "history": [
     {
       "event": 1,
@@ -124,6 +124,14 @@
       "points": 89,
       "totalPoints": 849,
       "pointsOnBench": 18,
+      "transfers": 0,
+      "transfersCost": 0
+    },
+    {
+      "event": 16,
+      "points": 0,
+      "totalPoints": 849,
+      "pointsOnBench": 0,
       "transfers": 0,
       "transfersCost": 0
     }
