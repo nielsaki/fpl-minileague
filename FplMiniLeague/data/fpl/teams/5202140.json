@@ -3,9 +3,9 @@
   "playerName": "Pauli Pogba",
   "teamName": "Pogba XI",
   "startedEvent": 1,
-  "currentEvent": 16,
-  "summaryOverallPoints": 938,
-  "summaryEventPoints": 65,
+  "currentEvent": 17,
+  "summaryOverallPoints": 947,
+  "summaryEventPoints": 9,
   "history": [
     {
       "event": 1,
@@ -133,6 +133,14 @@
       "totalPoints": 938,
       "pointsOnBench": 9,
       "transfers": 0,
+      "transfersCost": 0
+    },
+    {
+      "event": 17,
+      "points": 0,
+      "totalPoints": 938,
+      "pointsOnBench": 0,
+      "transfers": 2,
       "transfersCost": 0
     }
   ],

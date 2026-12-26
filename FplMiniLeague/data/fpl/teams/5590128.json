@@ -3,9 +3,9 @@
   "playerName": "Tummas Sjovara",
   "teamName": "Grumbilator",
   "startedEvent": 1,
-  "currentEvent": 16,
-  "summaryOverallPoints": 935,
-  "summaryEventPoints": 87,
+  "currentEvent": 17,
+  "summaryOverallPoints": 944,
+  "summaryEventPoints": 9,
   "history": [
     {
       "event": 1,
@@ -132,6 +132,14 @@
       "points": 87,
       "totalPoints": 935,
       "pointsOnBench": 4,
+      "transfers": 0,
+      "transfersCost": 0
+    },
+    {
+      "event": 17,
+      "points": 0,
+      "totalPoints": 935,
+      "pointsOnBench": 0,
       "transfers": 0,
       "transfersCost": 0
     }

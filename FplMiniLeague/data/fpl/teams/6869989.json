@@ -3,9 +3,9 @@
   "playerName": "Danjal Haraldsen",
   "teamName": "wild wolves nasaasaq",
   "startedEvent": 1,
-  "currentEvent": 16,
-  "summaryOverallPoints": 922,
-  "summaryEventPoints": 59,
+  "currentEvent": 17,
+  "summaryOverallPoints": 931,
+  "summaryEventPoints": 9,
   "history": [
     {
       "event": 1,
@@ -134,6 +134,14 @@
       "pointsOnBench": 4,
       "transfers": 1,
       "transfersCost": 0
+    },
+    {
+      "event": 17,
+      "points": 0,
+      "totalPoints": 922,
+      "pointsOnBench": 0,
+      "transfers": 1,
+      "transfersCost": 0
     }
   ],
   "chips": [
@@ -148,6 +156,10 @@
     {
       "name": "3xc",
       "event": 16
+    },
+    {
+      "name": "bboost",
+      "event": 17
     }
   ]
 }

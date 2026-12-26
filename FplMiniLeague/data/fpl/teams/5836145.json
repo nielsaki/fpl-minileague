@@ -3,9 +3,9 @@
   "playerName": "Leon Johannesen",
   "teamName": "Leon Destroy",
   "startedEvent": 1,
-  "currentEvent": 16,
+  "currentEvent": 17,
   "summaryOverallPoints": 871,
-  "summaryEventPoints": 80,
+  "summaryEventPoints": 0,
   "history": [
     {
       "event": 1,
@@ -134,6 +134,14 @@
       "pointsOnBench": 6,
       "transfers": 1,
       "transfersCost": 0
+    },
+    {
+      "event": 17,
+      "points": 0,
+      "totalPoints": 871,
+      "pointsOnBench": 0,
+      "transfers": 0,
+      "transfersCost": 0
     }
   ],
   "chips": [
@@ -144,6 +152,10 @@
     {
       "name": "3xc",
       "event": 15
+    },
+    {
+      "name": "freehit",
+      "event": 17
     }
   ]
 }
