@@ -137,9 +137,9 @@
     },
     {
       "event": 17,
-      "points": 35,
-      "totalPoints": 973,
-      "pointsOnBench": 21,
+      "points": 56,
+      "totalPoints": 994,
+      "pointsOnBench": 22,
       "transfers": 2,
       "transfersCost": 0
     }
