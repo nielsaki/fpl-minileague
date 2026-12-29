@@ -3,9 +3,9 @@
   "playerName": "Danjal Haraldsen",
   "teamName": "wild wolves nasaasaq",
   "startedEvent": 1,
-  "currentEvent": 17,
-  "summaryOverallPoints": 999,
-  "summaryEventPoints": 77,
+  "currentEvent": 18,
+  "summaryOverallPoints": 1013,
+  "summaryEventPoints": 14,
   "history": [
     {
       "event": 1,
@@ -138,6 +138,14 @@
     {
       "event": 17,
       "points": 77,
+      "totalPoints": 999,
+      "pointsOnBench": 0,
+      "transfers": 1,
+      "transfersCost": 0
+    },
+    {
+      "event": 18,
+      "points": 0,
       "totalPoints": 999,
       "pointsOnBench": 0,
       "transfers": 1,

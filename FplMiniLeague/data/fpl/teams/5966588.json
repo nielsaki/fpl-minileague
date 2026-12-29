@@ -3,9 +3,9 @@
   "playerName": "Óðin Jákupsson",
   "teamName": "Son of Jakup",
   "startedEvent": 1,
-  "currentEvent": 17,
-  "summaryOverallPoints": 986,
-  "summaryEventPoints": 43,
+  "currentEvent": 18,
+  "summaryOverallPoints": 999,
+  "summaryEventPoints": 13,
   "history": [
     {
       "event": 1,
@@ -142,6 +142,14 @@
       "pointsOnBench": 13,
       "transfers": 1,
       "transfersCost": 0
+    },
+    {
+      "event": 18,
+      "points": 0,
+      "totalPoints": 986,
+      "pointsOnBench": 0,
+      "transfers": 0,
+      "transfersCost": 0
     }
   ],
   "chips": [
@@ -156,6 +164,10 @@
     {
       "name": "bboost",
       "event": 14
+    },
+    {
+      "name": "3xc",
+      "event": 18
     }
   ]
 }
