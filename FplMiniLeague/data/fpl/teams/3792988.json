@@ -4,8 +4,8 @@
   "teamName": "Stolurin",
   "startedEvent": 1,
   "currentEvent": 18,
-  "summaryOverallPoints": 1108,
-  "summaryEventPoints": 14,
+  "summaryOverallPoints": 1191,
+  "summaryEventPoints": 97,
   "history": [
     {
       "event": 1,
@@ -145,9 +145,9 @@
     },
     {
       "event": 18,
-      "points": 14,
+      "points": 97,
       "totalPoints": 1108,
-      "pointsOnBench": 17,
+      "pointsOnBench": 22,
       "transfers": 0,
       "transfersCost": 0
     }
