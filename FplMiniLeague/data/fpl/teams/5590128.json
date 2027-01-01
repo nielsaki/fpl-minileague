@@ -3,9 +3,9 @@
   "playerName": "Tummas Sjovara",
   "teamName": "Grumbilator",
   "startedEvent": 1,
-  "currentEvent": 18,
-  "summaryOverallPoints": 1050,
-  "summaryEventPoints": 64,
+  "currentEvent": 19,
+  "summaryOverallPoints": 1051,
+  "summaryEventPoints": 1,
   "history": [
     {
       "event": 1,
@@ -150,6 +150,14 @@
       "pointsOnBench": 15,
       "transfers": 3,
       "transfersCost": 0
+    },
+    {
+      "event": 19,
+      "points": 1,
+      "totalPoints": 1050,
+      "pointsOnBench": 0,
+      "transfers": 3,
+      "transfersCost": 0
     }
   ],
   "chips": [
@@ -164,6 +172,10 @@
     {
       "name": "3xc",
       "event": 15
+    },
+    {
+      "name": "bboost",
+      "event": 19
     }
   ]
 }

@@ -3,9 +3,9 @@
   "playerName": "Leon Johannesen",
   "teamName": "Leon Destroy",
   "startedEvent": 1,
-  "currentEvent": 18,
+  "currentEvent": 19,
   "summaryOverallPoints": 1001,
-  "summaryEventPoints": 68,
+  "summaryEventPoints": 0,
   "history": [
     {
       "event": 1,
@@ -149,6 +149,14 @@
       "totalPoints": 1001,
       "pointsOnBench": 0,
       "transfers": 0,
+      "transfersCost": 0
+    },
+    {
+      "event": 19,
+      "points": 0,
+      "totalPoints": 1001,
+      "pointsOnBench": 1,
+      "transfers": 2,
       "transfersCost": 0
     }
   ],

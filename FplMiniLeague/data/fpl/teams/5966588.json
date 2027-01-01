@@ -3,9 +3,9 @@
   "playerName": "Óðin Jákupsson",
   "teamName": "Son of Jakup",
   "startedEvent": 1,
-  "currentEvent": 18,
-  "summaryOverallPoints": 1093,
-  "summaryEventPoints": 107,
+  "currentEvent": 19,
+  "summaryOverallPoints": 1107,
+  "summaryEventPoints": 14,
   "history": [
     {
       "event": 1,
@@ -149,6 +149,14 @@
       "totalPoints": 1093,
       "pointsOnBench": 8,
       "transfers": 0,
+      "transfersCost": 0
+    },
+    {
+      "event": 19,
+      "points": 14,
+      "totalPoints": 1093,
+      "pointsOnBench": 0,
+      "transfers": 2,
       "transfersCost": 0
     }
   ],

@@ -161,7 +161,7 @@
       "finished": true,
       "dataChecked": true,
       "average": 56,
-      "isCurrent": true,
+      "isCurrent": false,
       "isNext": false
     },
     {
@@ -169,9 +169,9 @@
       "deadline": "2027-01-01T18:30:00+00:00",
       "finished": false,
       "dataChecked": false,
-      "average": 0,
-      "isCurrent": false,
-      "isNext": true
+      "average": 5,
+      "isCurrent": true,
+      "isNext": false
     },
     {
       "id": 20,
@@ -180,7 +180,7 @@
       "dataChecked": false,
       "average": 0,
       "isCurrent": false,
-      "isNext": false
+      "isNext": true
     },
     {
       "id": 21,

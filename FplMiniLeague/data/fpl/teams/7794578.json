@@ -3,9 +3,9 @@
   "playerName": "William Nolsøe",
   "teamName": "Pedronia",
   "startedEvent": 1,
-  "currentEvent": 18,
-  "summaryOverallPoints": 1040,
-  "summaryEventPoints": 62,
+  "currentEvent": 19,
+  "summaryOverallPoints": 1054,
+  "summaryEventPoints": 14,
   "history": [
     {
       "event": 1,
@@ -150,12 +150,24 @@
       "pointsOnBench": 17,
       "transfers": 0,
       "transfersCost": 0
+    },
+    {
+      "event": 19,
+      "points": 14,
+      "totalPoints": 1040,
+      "pointsOnBench": 2,
+      "transfers": 2,
+      "transfersCost": 0
     }
   ],
   "chips": [
     {
       "name": "bboost",
       "event": 14
+    },
+    {
+      "name": "3xc",
+      "event": 19
     }
   ]
 }
